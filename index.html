@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Dr. B. Vivekanandam | Associate Professor & Pro Dean</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --navy:#0a1628;
+  --navy2:#0f2044;
+  --orange:#e85d04;
+  --orange2:#f48c06;
+  --cream:#fdf8f0;
+  --text:#1a1a2e;
+  --muted:#6b7280;
+  --border:#e2d9ce;
+  --card:#ffffff;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);line-height:1.7;}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;background:rgba(10,22,40,0.97);backdrop-filter:blur(10px);z-index:100;padding:0 2rem;}
+.nav-inner{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;height:64px;}
+.nav-logo{font-family:'Playfair Display',serif;color:#fff;font-size:1.1rem;font-weight:700;letter-spacing:.5px;}
+.nav-logo span{color:var(--orange);}
+.nav-links{display:flex;gap:1.8rem;list-style:none;}
+.nav-links a{color:rgba(255,255,255,0.75);text-decoration:none;font-size:.85rem;font-weight:500;letter-spacing:.5px;text-transform:uppercase;transition:color .2s;}
+.nav-links a:hover{color:var(--orange2);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;}
+.hamburger span{width:24px;height:2px;background:#fff;transition:.3s;}
+
+/* HERO */
+.hero{min-height:100vh;background:var(--navy);display:flex;align-items:center;position:relative;overflow:hidden;padding:80px 2rem 0;}
+.hero::before{content:'';position:absolute;top:-100px;right:-100px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(232,93,4,0.12) 0%,transparent 70%);}
+.hero::after{content:'';position:absolute;bottom:-150px;left:-100px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(15,32,68,0.8) 0%,transparent 70%);}
+.hero-inner{max-width:1100px;margin:auto;display:grid;grid-template-columns:1fr auto;gap:4rem;align-items:center;position:relative;z-index:1;}
+.hero-tag{display:inline-block;background:rgba(232,93,4,0.15);border:1px solid rgba(232,93,4,0.4);color:var(--orange2);font-size:.8rem;letter-spacing:2px;text-transform:uppercase;padding:.35rem .9rem;border-radius:50px;margin-bottom:1.5rem;}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,5vw,3.8rem);color:#fff;line-height:1.15;margin-bottom:.5rem;}
+.hero h1 span{color:var(--orange);}
+.hero-role{font-size:1.05rem;color:rgba(255,255,255,0.6);margin-bottom:.4rem;font-weight:300;}
+.hero-inst{font-size:1rem;color:rgba(255,255,255,0.45);margin-bottom:2rem;font-weight:300;}
+.hero-stats{display:flex;gap:2rem;margin-bottom:2.5rem;}
+.stat{text-align:center;}
+.stat-num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--orange);line-height:1;}
+.stat-lbl{font-size:.75rem;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:1px;margin-top:.2rem;}
+.hero-links{display:flex;flex-wrap:wrap;gap:.75rem;}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.6rem 1.4rem;border-radius:6px;font-size:.85rem;font-weight:500;text-decoration:none;transition:all .2s;cursor:pointer;border:none;}
+.btn-primary{background:var(--orange);color:#fff;}
+.btn-primary:hover{background:var(--orange2);transform:translateY(-1px);}
+.btn-outline{background:transparent;border:1px solid rgba(255,255,255,0.25);color:rgba(255,255,255,0.8);}
+.btn-outline:hover{border-color:var(--orange);color:var(--orange);}
+.hero-avatar{width:220px;height:220px;border-radius:16px;border:3px solid rgba(232,93,4,0.4);object-fit:cover;object-position:top;}
+.avatar-placeholder{width:220px;height:220px;border-radius:16px;border:3px solid rgba(232,93,4,0.4);background:linear-gradient(135deg,#1a3055,#0f2044);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;}
+.avatar-initials{font-family:'Playfair Display',serif;font-size:3.5rem;color:var(--orange);font-weight:700;}
+.avatar-sub{font-size:.7rem;color:rgba(255,255,255,0.4);letter-spacing:2px;text-transform:uppercase;}
+.scroll-hint{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.4rem;color:rgba(255,255,255,0.3);font-size:.75rem;}
+.scroll-dot{width:6px;height:6px;background:var(--orange);border-radius:50%;animation:bounce 1.8s infinite;}
+@keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(6px);}}
+
+/* SECTIONS */
+section{padding:5rem 2rem;}
+.container{max-width:1100px;margin:auto;}
+.section-label{font-size:.75rem;letter-spacing:3px;text-transform:uppercase;color:var(--orange);font-weight:600;margin-bottom:.5rem;}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3vw,2.5rem);color:var(--navy);margin-bottom:3rem;line-height:1.2;}
+.section-title span{color:var(--orange);}
+
+/* ABOUT */
+.about{background:#fff;}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;}
+.about-text p{color:var(--muted);margin-bottom:1rem;font-size:.95rem;}
+.about-text p strong{color:var(--text);}
+.about-cards{display:grid;gap:1rem;}
+.info-card{background:var(--cream);border-left:3px solid var(--orange);padding:1rem 1.25rem;border-radius:0 8px 8px 0;}
+.info-card h4{font-size:.75rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--orange);margin-bottom:.25rem;}
+.info-card p{font-size:.9rem;color:var(--text);font-weight:500;}
+.info-card a{color:var(--navy2);text-decoration:none;}
+.info-card a:hover{color:var(--orange);}
+
+/* EDUCATION */
+.education{background:var(--cream);}
+.edu-list{display:grid;gap:1.5rem;}
+.edu-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:1.5rem;display:grid;grid-template-columns:auto 1fr;gap:1.5rem;align-items:start;}
+.edu-year{font-family:'Playfair Display',serif;font-size:.85rem;color:var(--orange);font-weight:700;white-space:nowrap;padding-top:.2rem;}
+.edu-degree{font-size:1rem;font-weight:600;color:var(--navy);margin-bottom:.2rem;}
+.edu-uni{font-size:.875rem;color:var(--muted);}
+.edu-thesis{font-size:.8rem;color:var(--orange2);margin-top:.4rem;font-style:italic;}
+
+/* EXPERIENCE */
+.experience{background:#fff;}
+.exp-timeline{position:relative;padding-left:2rem;}
+.exp-timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--orange),var(--navy2));}
+.exp-item{position:relative;margin-bottom:2.5rem;padding-left:1.5rem;}
+.exp-item::before{content:'';position:absolute;left:-2.35rem;top:.35rem;width:12px;height:12px;border-radius:50%;background:var(--orange);border:2px solid #fff;box-shadow:0 0 0 2px var(--orange);}
+.exp-period{font-size:.75rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--orange);font-weight:600;margin-bottom:.3rem;}
+.exp-title{font-size:1.05rem;font-weight:600;color:var(--navy);margin-bottom:.15rem;}
+.exp-org{font-size:.875rem;color:var(--muted);margin-bottom:.5rem;}
+.exp-desc{font-size:.875rem;color:var(--muted);line-height:1.6;}
+
+/* SKILLS */
+.skills{background:var(--navy);}
+.skills .section-title{color:#fff;}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;}
+.skill-card{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:1.5rem;}
+.skill-card:hover{border-color:rgba(232,93,4,0.5);background:rgba(232,93,4,0.05);}
+.skill-icon{width:40px;height:40px;background:rgba(232,93,4,0.15);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin-bottom:1rem;}
+.skill-name{font-size:.9rem;font-weight:600;color:#fff;margin-bottom:.5rem;}
+.skill-tags{display:flex;flex-wrap:wrap;gap:.4rem;}
+.tag{font-size:.72rem;background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.6);padding:.2rem .6rem;border-radius:50px;}
+
+/* RESEARCH */
+.research{background:var(--cream);}
+.research-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-bottom:3rem;}
+.res-stat{background:#fff;border-radius:12px;padding:2rem;text-align:center;border-bottom:3px solid var(--orange);}
+.res-num{font-family:'Playfair Display',serif;font-size:3rem;font-weight:900;color:var(--orange);line-height:1;}
+.res-label{font-size:.8rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);margin-top:.4rem;}
+.pub-list{display:grid;gap:1rem;}
+.pub-item{background:#fff;border:1px solid var(--border);border-radius:10px;padding:1rem 1.25rem;display:flex;gap:1rem;align-items:start;}
+.pub-num{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--border);min-width:2rem;line-height:1;margin-top:.1rem;}
+.pub-text{font-size:.85rem;color:var(--muted);line-height:1.5;}
+.pub-text strong{color:var(--text);display:block;margin-bottom:.2rem;}
+.pub-journal{font-size:.78rem;color:var(--orange);font-weight:500;margin-top:.2rem;}
+
+/* PATENTS */
+.patents{background:#fff;}
+.patent-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem;}
+.patent-card{background:var(--cream);border-radius:12px;padding:1.5rem;border:1px solid var(--border);position:relative;overflow:hidden;}
+.patent-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--orange),var(--orange2));}
+.patent-badge{font-size:.7rem;background:rgba(232,93,4,0.1);color:var(--orange);padding:.2rem .7rem;border-radius:50px;font-weight:600;letter-spacing:.5px;display:inline-block;margin-bottom:.75rem;}
+.patent-title{font-size:.9rem;font-weight:600;color:var(--navy);margin-bottom:.4rem;line-height:1.4;}
+.patent-meta{font-size:.78rem;color:var(--muted);}
+
+/* SUPERVISION */
+.supervision{background:var(--cream);}
+.sup-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;}
+.sup-card{background:#fff;border-radius:12px;padding:1.5rem;border:1px solid var(--border);}
+.sup-avatar{width:48px;height:48px;border-radius:50%;background:var(--navy2);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;color:#fff;font-size:1.1rem;margin-bottom:1rem;}
+.sup-name{font-weight:600;color:var(--navy);margin-bottom:.2rem;}
+.sup-prog{font-size:.8rem;color:var(--muted);}
+.sup-role{font-size:.75rem;background:rgba(232,93,4,0.1);color:var(--orange);padding:.2rem .6rem;border-radius:50px;display:inline-block;margin-top:.5rem;font-weight:500;}
+
+/* MEMBERSHIPS */
+.memberships{background:#fff;}
+.mem-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.25rem;}
+.mem-card{background:var(--cream);border-radius:10px;padding:1.25rem;border-left:3px solid var(--orange2);}
+.mem-card h4{font-size:.85rem;font-weight:600;color:var(--navy);margin-bottom:.25rem;}
+.mem-card p{font-size:.78rem;color:var(--muted);}
+
+/* CONTACT */
+.contact{background:var(--navy);text-align:center;}
+.contact .section-title{color:#fff;}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;margin-top:3rem;}
+.contact-item{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:1.5rem;}
+.contact-item h4{font-size:.75rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--orange);margin-bottom:.5rem;}
+.contact-item a{color:rgba(255,255,255,0.8);text-decoration:none;font-size:.875rem;word-break:break-all;}
+.contact-item a:hover{color:var(--orange2);}
+.contact-item p{color:rgba(255,255,255,0.7);font-size:.875rem;}
+
+/* FOOTER */
+footer{background:#060e1b;text-align:center;padding:1.5rem;font-size:.8rem;color:rgba(255,255,255,0.3);}
+
+/* MOBILE */
+@media(max-width:768px){
+  .nav-links{display:none;flex-direction:column;position:absolute;top:64px;left:0;right:0;background:var(--navy);padding:1.5rem 2rem;gap:1.2rem;}
+  .nav-links.open{display:flex;}
+  .hamburger{display:flex;}
+  .hero-inner{grid-template-columns:1fr;text-align:center;}
+  .avatar-placeholder,.hero-avatar{margin:0 auto;}
+  .hero-stats{justify-content:center;}
+  .hero-links{justify-content:center;}
+  .about-grid{grid-template-columns:1fr;}
+  .research-grid{grid-template-columns:1fr 1fr;}
+  .exp-timeline{padding-left:1.5rem;}
+}
+@media(max-width:500px){
+  .research-grid{grid-template-columns:1fr;}
+  section{padding:3.5rem 1.25rem;}
+}
+
+/* ANIMATIONS */
+.fade-in{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease;}
+.fade-in.visible{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">Dr. <span>Vivekanandam</span></div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#patents">Patents</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-tag">Academic &amp; Researcher</div>
+      <h1>Dr. B. <span>Vivekanandam</span></h1>
+      <p class="hero-role">Associate Professor &amp; Pro Dean</p>
+      <p class="hero-inst">School of AI Computing and Multimedia · Lincoln University College, Malaysia</p>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">15+</div><div class="stat-lbl">Years Teaching</div></div>
+        <div class="stat"><div class="stat-num">55+</div><div class="stat-lbl">Publications</div></div>
+        <div class="stat"><div class="stat-num">6</div><div class="stat-lbl">Patents</div></div>
+        <div class="stat"><div class="stat-num">15+</div><div class="stat-lbl">PhD Examined</div></div>
+      </div>
+      <div class="hero-links">
+        <a href="mailto:vivekanandam@lincoln.edu.my" class="btn btn-primary">✉ Email Me</a>
+        <a href="https://www.linkedin.com/in/drvivekanandam" target="_blank" class="btn btn-outline">LinkedIn</a>
+        <a href="https://orcid.org/0000-0002-5534-2142" target="_blank" class="btn btn-outline">ORCID</a>
+        <a href="#research" class="btn btn-outline">Publications</a>
+      </div>
+    </div>
+    <div class="avatar-placeholder">
+      <div class="avatar-initials">BV</div>
+      <div class="avatar-sub">Pro Dean · AI &amp; CS</div>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll<div class="scroll-dot"></div></div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="section-label">Who I Am</div>
+    <h2 class="section-title">Professional <span>Summary</span></h2>
+    <div class="about-grid">
+      <div class="about-text fade-in">
+        <p>Dynamic academic professional with <strong>15 years of teaching experience</strong> in undergraduate and postgraduate Computer Science and Artificial Intelligence programs at Lincoln University College, Malaysia.</p>
+        <p>Demonstrates extensive expertise in <strong>curriculum development, research, and student mentorship</strong>, strongly committed to promoting academic excellence and innovation in technology education.</p>
+        <p>Proficient in designing and implementing curricula, supervising diverse academic projects, and conducting impactful research. Currently serving as <strong>Pro Dean, School of AI Computing and Multimedia</strong> since December 2024.</p>
+        <p>Experienced in serving on academic committees, acting as an external PhD examiner for multiple prestigious universities across India, and ensuring quality education and assessments.</p>
+      </div>
+      <div class="about-cards fade-in">
+        <div class="info-card">
+          <h4>Email</h4>
+          <p><a href="mailto:vivekanandam@lincoln.edu.my">vivekanandam@lincoln.edu.my</a></p>
+        </div>
+        <div class="info-card">
+          <h4>Institution</h4>
+          <p>Lincoln University College, Malaysia</p>
+        </div>
+        <div class="info-card">
+          <h4>ORCID</h4>
+          <p><a href="https://orcid.org/0000-0002-5534-2142" target="_blank">0000-0002-5534-2142</a></p>
+        </div>
+        <div class="info-card">
+          <h4>Scopus Author ID</h4>
+          <p>57208222997</p>
+        </div>
+        <div class="info-card">
+          <h4>Research Interests</h4>
+          <p>Face Recognition · Machine Learning · AI · Data Science · Deep Learning</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="education" id="education">
+  <div class="container">
+    <div class="section-label">Academic Background</div>
+    <h2 class="section-title">Education</h2>
+    <div class="edu-list">
+      <div class="edu-card fade-in">
+        <div class="edu-year">2015–2020</div>
+        <div>
+          <div class="edu-degree">Ph.D. in Computer Science</div>
+          <div class="edu-uni">Bharathiar University, Coimbatore, Tamil Nadu, India</div>
+          <div class="edu-thesis">Thesis: "Novel Approaches for Face Recognition and Detection Using Feature and Classification Techniques"</div>
+        </div>
+      </div>
+      <div class="edu-card fade-in">
+        <div class="edu-year">2005–2008</div>
+        <div>
+          <div class="edu-degree">Master of Computer Application (MCA)</div>
+          <div class="edu-uni">DJ Academy for Managerial Excellence, Bharathiar University, Coimbatore, India</div>
+        </div>
+      </div>
+      <div class="edu-card fade-in">
+        <div class="edu-year">2002–2005</div>
+        <div>
+          <div class="edu-degree">B.Sc. in Computer Science</div>
+          <div class="edu-uni">Nehru Arts and Science College, Bharathiar University, Coimbatore, India</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience" id="experience">
+  <div class="container">
+    <div class="section-label">Career Journey</div>
+    <h2 class="section-title">Work <span>Experience</span></h2>
+    <div class="exp-timeline">
+      <div class="exp-item fade-in">
+        <div class="exp-period">December 2024 – Present</div>
+        <div class="exp-title">Pro Dean</div>
+        <div class="exp-org">School of AI Computing and Multimedia · Lincoln University College, Malaysia</div>
+        <div class="exp-desc">Leading academic strategy, faculty development, and research initiatives. Spearheading curriculum innovation aligned with industry trends and overseeing accreditation processes.</div>
+      </div>
+      <div class="exp-item fade-in">
+        <div class="exp-period">July 2022 – December 2024</div>
+        <div class="exp-title">Deputy Dean</div>
+        <div class="exp-org">Faculty of AI Computing and Multimedia · Lincoln University College, Malaysia</div>
+        <div class="exp-desc">Led academic and administrative functions. Taught AI, Data Science, Machine Learning, and Data Visualisation. Oversaw curriculum development, recruitment, and student affairs.</div>
+      </div>
+      <div class="exp-item fade-in">
+        <div class="exp-period">September 2022 – Present</div>
+        <div class="exp-title">Postgraduate Program Coordinator</div>
+        <div class="exp-org">Faculty of AI Computing and Multimedia · Lincoln University College, Malaysia</div>
+        <div class="exp-desc">Managing postgraduate programs and supervising multiple Ph.D. and master's students in cutting-edge research areas, leading to high-impact publications.</div>
+      </div>
+      <div class="exp-item fade-in">
+        <div class="exp-period">November 2015 – June 2022</div>
+        <div class="exp-title">Program Coordinator – All Diploma Programmes</div>
+        <div class="exp-org">Faculty of Computer Science and Multimedia · Lincoln University College, Malaysia</div>
+        <div class="exp-desc">Managed all diploma programs in Computer Science and Multimedia Applications, overseeing curriculum development and student progress.</div>
+      </div>
+      <div class="exp-item fade-in">
+        <div class="exp-period">October 2012 – November 2015</div>
+        <div class="exp-title">Lecturer</div>
+        <div class="exp-org">Faculty of Computer Science and Multimedia · Lincoln University College, Malaysia</div>
+        <div class="exp-desc">Taught a range of undergraduate courses in Computer Science; supervised student projects and contributed to curriculum development.</div>
+      </div>
+      <div class="exp-item fade-in">
+        <div class="exp-period">June 2009 – May 2012</div>
+        <div class="exp-title">Assistant Professor</div>
+        <div class="exp-org">Department of Computer Applications · Nehru Arts and Science College, Tamil Nadu, India</div>
+        <div class="exp-desc">Taught Computer Networks, DBMS, E-Commerce, OOPS, Data Structures. Served as Exam Cell Coordinator and organized national-level seminars.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills" id="skills">
+  <div class="container">
+    <div class="section-label" style="color:var(--orange2);">Expertise</div>
+    <h2 class="section-title">Key <span>Skills</span></h2>
+    <div class="skills-grid">
+      <div class="skill-card fade-in">
+        <div class="skill-icon">🎓</div>
+        <div class="skill-name">Academic Leadership</div>
+        <div class="skill-tags"><span class="tag">Strategic Planning</span><span class="tag">Program Coordination</span><span class="tag">Quality Assurance</span><span class="tag">Accreditation</span></div>
+      </div>
+      <div class="skill-card fade-in">
+        <div class="skill-icon">🤖</div>
+        <div class="skill-name">AI & Machine Learning</div>
+        <div class="skill-tags"><span class="tag">TensorFlow</span><span class="tag">Keras</span><span class="tag">PyTorch</span><span class="tag">Scikit-learn</span><span class="tag">OpenCV</span></div>
+      </div>
+      <div class="skill-card fade-in">
+        <div class="skill-icon">💻</div>
+        <div class="skill-name">Programming</div>
+        <div class="skill-tags"><span class="tag">Python</span><span class="tag">C++</span><span class="tag">NLP Frameworks</span><span class="tag">R Program</span></div>
+      </div>
+      <div class="skill-card fade-in">
+        <div class="skill-icon">🔬</div>
+        <div class="skill-name">Research</div>
+        <div class="skill-tags"><span class="tag">Face Recognition</span><span class="tag">Deep Learning</span><span class="tag">Data Science</span><span class="tag">Peer Review</span></div>
+      </div>
+      <div class="skill-card fade-in">
+        <div class="skill-icon">📊</div>
+        <div class="skill-name">Data Science</div>
+        <div class="skill-tags"><span class="tag">Power BI</span><span class="tag">Data Visualisation</span><span class="tag">Analytics</span><span class="tag">ML Algorithms</span></div>
+      </div>
+      <div class="skill-card fade-in">
+        <div class="skill-icon">🌐</div>
+        <div class="skill-name">Online Learning (ODL)</div>
+        <div class="skill-tags"><span class="tag">e-Learning Design</span><span class="tag">OBE</span><span class="tag">Student Engagement</span><span class="tag">LMS</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section class="research" id="research">
+  <div class="container">
+    <div class="section-label">Scholarly Work</div>
+    <h2 class="section-title">Research &amp; <span>Publications</span></h2>
+    <div class="research-grid">
+      <div class="res-stat fade-in"><div class="res-num">55+</div><div class="res-label">Journal &amp; Conference Papers</div></div>
+      <div class="res-stat fade-in"><div class="res-num">15+</div><div class="res-label">PhD Theses Examined</div></div>
+      <div class="res-stat fade-in"><div class="res-num">6</div><div class="res-label">Patents Filed/Granted</div></div>
+      <div class="res-stat fade-in"><div class="res-num">3</div><div class="res-label">PhD Students Supervised</div></div>
+    </div>
+    <div class="pub-list">
+      <div class="pub-item fade-in">
+        <div class="pub-num">01</div>
+        <div class="pub-text">
+          <strong>AI-Enabled Medical Assessment and Assistance for Vocal Disorders: A Comparative Study</strong>
+          B. Vivekanandam · 2024
+          <div class="pub-journal">Journal of Artificial Intelligence and Capsule Networks, vol. 6, no. 3, pp. 340–362</div>
+        </div>
+      </div>
+      <div class="pub-item fade-in">
+        <div class="pub-num">02</div>
+        <div class="pub-text">
+          <strong>Surveillance 5.0: Next-Gen Security Powered by Quantum AI Optimization</strong>
+          B. Vivekanandam · 2024
+          <div class="pub-journal">Recent Research Reviews Journal, vol. 3, no. 1, pp. 113–124</div>
+        </div>
+      </div>
+      <div class="pub-item fade-in">
+        <div class="pub-num">03</div>
+        <div class="pub-text">
+          <strong>Mask R-CNN Classification of Alzheimer's Disease Based on MRI</strong>
+          Pallikonda, Varma &amp; Vivekanandam · 2023
+          <div class="pub-journal">I.J. Image, Graphics and Signal Processing, vol. 15, no. 6, pp. 54–66</div>
+        </div>
+      </div>
+      <div class="pub-item fade-in">
+        <div class="pub-num">04</div>
+        <div class="pub-text">
+          <strong>Optimizing Student Engagement in Edge-Based Online Learning with Advanced Analytics</strong>
+          Abdulkader et al. · 2023
+          <div class="pub-journal">Array, vol. 19, p. 100301</div>
+        </div>
+      </div>
+      <div class="pub-item fade-in">
+        <div class="pub-num">05</div>
+        <div class="pub-text">
+          <strong>Facemask Detection Algorithm on COVID Community Spread Control using EfficientNet</strong>
+          B. Vivekanandam · 2021
+          <div class="pub-journal">Journal of Soft Computing Paradigm, vol. 3, no. 2, pp. 110–122</div>
+        </div>
+      </div>
+      <div class="pub-item fade-in">
+        <div class="pub-num">06</div>
+        <div class="pub-text">
+          <strong>Video-Based Deep Face Recognition Using Partial Facial Information</strong>
+          Vivekanandam, Midhunchakkaravarthy &amp; Duraisamy · 2021
+          <div class="pub-journal">Proceedings of ICTIDS 2021, Springer Singapore, pp. 383–391</div>
+        </div>
+      </div>
+    </div>
+    <p style="margin-top:1.5rem;font-size:.85rem;color:var(--muted);">+ 49 more publications in Elsevier, Springer, Wiley, and other indexed journals.</p>
+  </div>
+</section>
+
+<!-- PATENTS -->
+<section class="patents" id="patents">
+  <div class="container">
+    <div class="section-label">Intellectual Property</div>
+    <h2 class="section-title">Patents &amp; <span>Grants</span></h2>
+    <div class="patent-grid">
+      <div class="patent-card fade-in">
+        <div class="patent-badge">Design Patent · India</div>
+        <div class="patent-title">Home Automation Hub</div>
+        <div class="patent-meta">Design No. 443399-001 · Registered 08/01/2025 · Class 14-03</div>
+      </div>
+      <div class="patent-card fade-in">
+        <div class="patent-badge">Design Patent · India</div>
+        <div class="patent-title">Land Rover Robot</div>
+        <div class="patent-meta">Design No. 404482-001 · Registered 14/01/2024 · Class 15-03</div>
+      </div>
+      <div class="patent-card fade-in">
+        <div class="patent-badge">Patent Application · India</div>
+        <div class="patent-title">Bending Analysis of Functionally Graded Porous Beam</div>
+        <div class="patent-meta">App. No. 202341080302 A · Published 22/12/2023</div>
+      </div>
+      <div class="patent-card fade-in">
+        <div class="patent-badge">Patent Application · India</div>
+        <div class="patent-title">KKT Shear Deformation Method on Buckling of Porous FG Beam</div>
+        <div class="patent-meta">App. No. 202341080301 A · Published 22/12/2023</div>
+      </div>
+      <div class="patent-card fade-in">
+        <div class="patent-badge">Patent Application · India</div>
+        <div class="patent-title">Buckling Analysis of Functionally Graded Porous Beam</div>
+        <div class="patent-meta">App. No. 202341055487 A · Published 01/09/2023</div>
+      </div>
+      <div class="patent-card fade-in">
+        <div class="patent-badge">Patent · Australia</div>
+        <div class="patent-title">Position Aware Congestion Control (PACC) for Wireless Sensor Networks</div>
+        <div class="patent-meta">App. No. 2021106410 · Filed 10 November 2021</div>
+      </div>
+    </div>
+    <div style="margin-top:2.5rem;background:var(--cream);border-radius:12px;padding:1.5rem;border-left:3px solid var(--orange2);">
+      <h3 style="font-size:.9rem;font-weight:600;color:var(--navy);margin-bottom:.3rem;">Research Grant</h3>
+      <p style="font-size:.85rem;color:var(--muted);">Internet Worm Propagation Modelling and Analysing Using Epidemic Spreading Model · Grant Ref: KSC/RAL/2016/01/26/001 · RM 14,000 · February 2016 – January 2018 · <strong style="color:var(--orange);">Completed</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- SUPERVISION -->
+<section class="supervision" id="supervision">
+  <div class="container">
+    <div class="section-label">Mentorship</div>
+    <h2 class="section-title">PhD <span>Supervision</span></h2>
+    <div class="sup-grid">
+      <div class="sup-card fade-in">
+        <div class="sup-avatar">KK</div>
+        <div class="sup-name">Mr. Khan Kamran</div>
+        <div class="sup-prog">Doctor of Philosophy (Ph.D.) in Information Technology</div>
+        <div class="sup-role">Main Supervisor</div>
+      </div>
+      <div class="sup-card fade-in">
+        <div class="sup-avatar">CH</div>
+        <div class="sup-name">Ms. Chen Huihong</div>
+        <div class="sup-prog">Doctor of Philosophy (Ph.D.) in Information Technology</div>
+        <div class="sup-role">Main Supervisor</div>
+      </div>
+      <div class="sup-card fade-in">
+        <div class="sup-avatar">ZQ</div>
+        <div class="sup-name">Mrs. Zhou Qin</div>
+        <div class="sup-prog">Doctor of Philosophy (Ph.D.) in Computer Science</div>
+        <div class="sup-role">Main Supervisor</div>
+      </div>
+    </div>
+    <div style="margin-top:2.5rem;">
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--navy);margin-bottom:1.25rem;">External PhD Examiner</h3>
+      <div class="patent-grid">
+        <div style="background:#fff;border:1px solid var(--border);border-radius:10px;padding:1rem 1.25rem;">
+          <div class="patent-badge">2023–2025</div>
+          <div class="patent-title">Bharathiar University, India</div>
+          <div class="patent-meta">5 Ph.D. Theses Evaluated</div>
+        </div>
+        <div style="background:#fff;border:1px solid var(--border);border-radius:10px;padding:1rem 1.25rem;">
+          <div class="patent-badge">2023–2025</div>
+          <div class="patent-title">VISTAS, India</div>
+          <div class="patent-meta">6 Ph.D. Theses Evaluated</div>
+        </div>
+        <div style="background:#fff;border:1px solid var(--border);border-radius:10px;padding:1rem 1.25rem;">
+          <div class="patent-badge">2022–2024</div>
+          <div class="patent-title">Presidency University, India</div>
+          <div class="patent-meta">3 Ph.D. Theses Evaluated</div>
+        </div>
+        <div style="background:#fff;border:1px solid var(--border);border-radius:10px;padding:1rem 1.25rem;">
+          <div class="patent-badge">2022</div>
+          <div class="patent-title">NIT Warangal, India</div>
+          <div class="patent-meta">1 Ph.D. Thesis Evaluated</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MEMBERSHIPS -->
+<section class="memberships" id="memberships">
+  <div class="container">
+    <div class="section-label">Professional</div>
+    <h2 class="section-title">Memberships &amp; <span>Certifications</span></h2>
+    <div class="mem-grid">
+      <div class="mem-card fade-in">
+        <h4>IAENG</h4>
+        <p>International Association of Engineers · Membership No. 250870</p>
+      </div>
+      <div class="mem-card fade-in">
+        <h4>THIRED</h4>
+        <p>Institute of Research Engineers and Doctors · SM101000601067</p>
+      </div>
+      <div class="mem-card fade-in">
+        <h4>Internet Society</h4>
+        <p>Global Member · Membership ID: 2170076</p>
+      </div>
+      <div class="mem-card fade-in">
+        <h4>Data Visualization · Power BI</h4>
+        <p>Certificate · Great Learning Academy</p>
+      </div>
+      <div class="mem-card fade-in">
+        <h4>Python for Machine Learning</h4>
+        <p>Certificate · Great Learning Academy</p>
+      </div>
+      <div class="mem-card fade-in">
+        <h4>Castle IBT Proctor</h4>
+        <p>Certificate No. 4737 · Valid until 30/04/2028</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="section-label" style="color:var(--orange2);">Get In Touch</div>
+    <h2 class="section-title">Contact <span>Me</span></h2>
+    <p style="color:rgba(255,255,255,0.5);max-width:500px;margin:auto;">Feel free to reach out for research collaborations, academic inquiries, or speaking invitations.</p>
+    <div class="contact-grid">
+      <div class="contact-item">
+        <h4>Work Email</h4>
+        <a href="mailto:vivekanandam@lincoln.edu.my">vivekanandam@lincoln.edu.my</a>
+      </div>
+      <div class="contact-item">
+        <h4>Personal Email</h4>
+        <a href="mailto:drvivekanandam@gmail.com">drvivekanandam@gmail.com</a>
+      </div>
+      <div class="contact-item">
+        <h4>LinkedIn</h4>
+        <a href="https://www.linkedin.com/in/drvivekanandam" target="_blank">Dr. Vivekanandam Balasubramaniam</a>
+      </div>
+      <div class="contact-item">
+        <h4>ORCID</h4>
+        <a href="https://orcid.org/0000-0002-5534-2142" target="_blank">0000-0002-5534-2142</a>
+      </div>
+      <div class="contact-item">
+        <h4>Location</h4>
+        <p>Petaling Jaya, Selangor, Malaysia</p>
+      </div>
+      <div class="contact-item">
+        <h4>Phone</h4>
+        <p>+601111628901</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Dr. B. Vivekanandam · Associate Professor &amp; Pro Dean · Lincoln University College, Malaysia</p>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, {threshold: 0.1});
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
